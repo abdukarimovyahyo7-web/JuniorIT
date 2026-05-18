@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junior IT Akademiyasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #fe5b1a;
+    --orange-light: #ff7a42;
+    --orange-dark: #d94400;
+    --bg: #fafaf8;
+    --dark: #0f0e0c;
+    --card: #ffffff;
+    --muted: #6b6860;
+    --border: #e8e6e0;
+    --green: #22c55e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--dark); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 5%; height:68px;
+    background:rgba(250,250,248,0.92); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo-icon {
+    width:36px; height:36px; border-radius:10px;
+    background:var(--orange); display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-weight:800; color:#fff; font-size:16px;
+  }
+  .logo-text { font-family:'Syne',sans-serif; font-weight:700; font-size:18px; color:var(--dark); }
+  .logo-text span { color:var(--orange); }
+  .nav-links { display:flex; gap:28px; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:15px; font-weight:400; transition:color .2s; }
+  .nav-links a:hover { color:var(--dark); }
+  .nav-cta {
+    background:var(--orange); color:#fff; border:none; padding:10px 22px;
+    border-radius:10px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500;
+    cursor:pointer; transition:background .2s, transform .15s;
+  }
+  .nav-cta:hover { background:var(--orange-dark); transform:translateY(-1px); }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+  .hamburger span { display:block; width:22px; height:2px; background:var(--dark); border-radius:2px; transition:all .3s; }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; display:flex; align-items:center;
+    padding:90px 5% 60px;
+    position:relative; overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(254,91,26,0.08) 0%, transparent 70%);
+  }
+  .hero-dots {
+    position:absolute; top:0; right:0; width:50%; height:100%;
+    background-image: radial-gradient(circle, rgba(254,91,26,0.15) 1px, transparent 1px);
+    background-size:28px 28px; mask-image:radial-gradient(ellipse 80% 80% at 80% 50%, black 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-content { max-width:620px; position:relative; z-index:2; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:#fff; border:1px solid var(--border);
+    padding:6px 14px; border-radius:50px; font-size:13px; color:var(--muted);
+    margin-bottom:28px; animation:fadeUp .6s ease both;
+  }
+  .hero-badge .dot { width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUpD { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  .hero h1 {
+    font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(38px,6vw,64px);
+    line-height:1.08; margin-bottom:20px;
+    animation:fadeUp .7s .1s ease both;
+  }
+  .hero h1 em { font-style:normal; color:var(--orange); }
+  .hero p {
+    font-size:17px; color:var(--muted); line-height:1.7; max-width:500px;
+    margin-bottom:36px; font-weight:300;
+    animation:fadeUp .7s .2s ease both;
+  }
+  .hero-btns { display:flex; gap:12px; flex-wrap:wrap; animation:fadeUp .7s .3s ease both; }
+  .btn-primary {
+    background:var(--orange); color:#fff; border:none; padding:14px 28px;
+    border-radius:12px; font-size:16px; font-weight:500; cursor:pointer;
+    font-family:'DM Sans',sans-serif; transition:all .2s; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover { background:var(--orange-dark); transform:translateY(-2px); }
+  .btn-secondary {
+    background:transparent; color:var(--dark); border:1.5px solid var(--border);
+    padding:14px 28px; border-radius:12px; font-size:16px; font-weight:500; cursor:pointer;
+    font-family:'DM Sans',sans-serif; transition:all .2s; text-decoration:none;
+  }
+  .btn-secondary:hover { border-color:var(--dark); transform:translateY(-2px); }
+  .hero-stats {
+    display:flex; gap:32px; margin-top:52px; flex-wrap:wrap;
+    animation:fadeUp .7s .4s ease both;
+  }
+  .hero-stat .num { font-family:'Syne',sans-serif; font-weight:800; font-size:28px; color:var(--dark); }
+  .hero-stat .lbl { font-size:13px; color:var(--muted); margin-top:2px; }
+
+  /* COURSES */
+  section { padding:80px 5%; }
+  .section-label {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(254,91,26,0.08); color:var(--orange);
+    padding:5px 14px; border-radius:50px; font-size:13px; font-weight:500;
+    margin-bottom:16px;
+  }
+  .section-title {
+    font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(28px,4vw,42px);
+    line-height:1.15; margin-bottom:12px;
+  }
+  .section-sub { font-size:16px; color:var(--muted); max-width:520px; line-height:1.65; font-weight:300; margin-bottom:48px; }
+  .courses-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  .course-card {
+    background:#fff; border:1px solid var(--border); border-radius:20px;
+    padding:28px; cursor:pointer; transition:all .25s; position:relative; overflow:hidden;
+  }
+  .course-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--accent,var(--orange)); transform:scaleX(0); transform-origin:left;
+    transition:transform .3s;
+  }
+  .course-card:hover { transform:translateY(-4px); border-color:transparent; box-shadow:0 12px 40px rgba(0,0,0,0.10); }
+  .course-card:hover::before { transform:scaleX(1); }
+  .course-icon {
+    width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-size:26px; margin-bottom:18px; background:var(--icon-bg,rgba(254,91,26,0.1));
+  }
+  .course-card h3 { font-family:'Syne',sans-serif; font-weight:700; font-size:19px; margin-bottom:10px; }
+  .course-card p { font-size:14px; color:var(--muted); line-height:1.65; margin-bottom:20px; }
+  .course-meta { display:flex; gap:12px; flex-wrap:wrap; }
+  .tag {
+    padding:4px 12px; border-radius:50px; font-size:12px; font-weight:500;
+    background:var(--bg); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag.orange { background:rgba(254,91,26,0.08); color:var(--orange); border-color:rgba(254,91,26,0.2); }
+
+  /* WHY */
+  .why { background:var(--dark); color:#fff; }
+  .why .section-label { background:rgba(254,91,26,0.2); }
+  .why .section-sub { color:#a09d96; }
+  .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .feat-card {
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px; padding:24px; transition:background .2s;
+  }
+  .feat-card:hover { background:rgba(255,255,255,0.08); }
+  .feat-icon { font-size:28px; margin-bottom:14px; }
+  .feat-card h4 { font-family:'Syne',sans-serif; font-weight:700; font-size:17px; margin-bottom:8px; color:#fff; }
+  .feat-card p { font-size:14px; color:#a09d96; line-height:1.6; }
+
+  /* REVIEWS */
+  .reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  .review-card {
+    background:#fff; border:1px solid var(--border); border-radius:18px; padding:24px;
+    transition:box-shadow .2s;
+  }
+  .review-card:hover { box-shadow:0 8px 30px rgba(0,0,0,0.08); }
+  .stars { color:#f59e0b; font-size:14px; margin-bottom:14px; letter-spacing:2px; }
+  .review-text { font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:18px; font-style:italic; }
+  .reviewer { display:flex; align-items:center; gap:12px; }
+  .avatar {
+    width:38px; height:38px; border-radius:50%;
+    background:var(--orange); display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-weight:700; font-size:14px; color:#fff; flex-shrink:0;
+  }
+  .reviewer-name { font-weight:500; font-size:14px; }
+  .reviewer-meta { font-size:12px; color:var(--muted); }
+
+  /* PRICING */
+  .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; max-width:900px; margin:0 auto; }
+  .price-card {
+    background:#fff; border:1px solid var(--border); border-radius:22px; padding:32px 28px;
+    transition:all .25s; position:relative;
+  }
+  .price-card.featured {
+    background:var(--dark); color:#fff; border-color:var(--dark);
+    transform:scale(1.03);
+  }
+  .popular-badge {
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+    background:var(--orange); color:#fff; padding:4px 16px; border-radius:50px;
+    font-size:12px; font-weight:500; white-space:nowrap;
+  }
+  .price-name { font-family:'Syne',sans-serif; font-weight:700; font-size:20px; margin-bottom:8px; }
+  .price-card.featured .price-name { color:#fff; }
+  .price-amount { font-family:'Syne',sans-serif; font-weight:800; font-size:38px; margin:16px 0 6px; }
+  .price-period { font-size:13px; color:var(--muted); margin-bottom:24px; }
+  .price-card.featured .price-period { color:#a09d96; }
+  .price-features { list-style:none; margin-bottom:28px; display:flex; flex-direction:column; gap:10px; }
+  .price-features li { display:flex; align-items:center; gap:10px; font-size:14px; }
+  .price-features li::before { content:'✓'; color:var(--green); font-weight:700; font-size:15px; }
+  .price-card.featured .price-features li { color:#d0cdc8; }
+  .price-btn {
+    width:100%; padding:13px; border-radius:12px; font-size:15px; font-weight:500;
+    cursor:pointer; font-family:'DM Sans',sans-serif; border:1.5px solid var(--border); background:transparent;
+    color:var(--dark); transition:all .2s;
+  }
+  .price-btn:hover { background:var(--bg); }
+  .price-card.featured .price-btn {
+    background:var(--orange); color:#fff; border-color:var(--orange);
+  }
+  .price-card.featured .price-btn:hover { background:var(--orange-dark); }
+
+  /* CTA */
+  .cta-section {
+    background:var(--orange); color:#fff; text-align:center;
+    padding:80px 5%; border-radius:0;
+  }
+  .cta-section h2 {
+    font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(28px,4vw,44px);
+    margin-bottom:16px; line-height:1.15;
+  }
+  .cta-section p { font-size:17px; opacity:.85; margin-bottom:36px; font-weight:300; }
+  .cta-form { display:flex; gap:10px; max-width:460px; margin:0 auto; flex-wrap:wrap; }
+  .cta-form input {
+    flex:1; min-width:200px; padding:14px 18px; border-radius:12px; border:none;
+    font-size:15px; font-family:'DM Sans',sans-serif; outline:none;
+    background:rgba(255,255,255,0.2); color:#fff;
+  }
+  .cta-form input::placeholder { color:rgba(255,255,255,0.6); }
+  .cta-form button {
+    background:#fff; color:var(--orange); border:none; padding:14px 24px; border-radius:12px;
+    font-size:15px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif;
+    transition:all .2s; white-space:nowrap;
+  }
+  .cta-form button:hover { background:var(--bg); transform:translateY(-1px); }
+
+  /* FAQ */
+  .faq-list { max-width:700px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .faq-item { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  .faq-q {
+    width:100%; background:none; border:none; padding:18px 20px; text-align:left;
+    font-size:15px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif;
+    color:var(--dark); display:flex; justify-content:space-between; align-items:center; gap:12px;
+    transition:background .15s;
+  }
+  .faq-q:hover { background:var(--bg); }
+  .faq-q .arrow { font-size:18px; color:var(--muted); transition:transform .3s; flex-shrink:0; }
+  .faq-q.open .arrow { transform:rotate(45deg); color:var(--orange); }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  .faq-a p { padding:0 20px 18px; font-size:14px; color:var(--muted); line-height:1.7; }
+
+  /* FOOTER */
+  footer {
+    background:var(--dark); color:#fff; padding:60px 5% 30px;
+  }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; margin-bottom:48px; }
+  .footer-brand .logo-text { font-size:22px; color:#fff; }
+  .footer-brand p { font-size:14px; color:#a09d96; line-height:1.7; margin-top:14px; max-width:280px; }
+  .footer-links h5 { font-family:'Syne',sans-serif; font-weight:700; font-size:15px; margin-bottom:16px; color:#fff; }
+  .footer-links ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-links a { text-decoration:none; color:#a09d96; font-size:14px; transition:color .2s; }
+  .footer-links a:hover { color:#fff; }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-bottom p { font-size:13px; color:#6b6860; }
+  .socials { display:flex; gap:12px; }
+  .social-btn {
+    width:34px; height:34px; border-radius:8px; border:1px solid rgba(255,255,255,0.12);
+    display:flex; align-items:center; justify-content:center; color:#a09d96;
+    text-decoration:none; font-size:16px; transition:all .2s;
+  }
+  .social-btn:hover { background:var(--orange); border-color:var(--orange); color:#fff; }
+
+  /* MOBILE */
+  @media(max-width:768px){
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    nav .nav-cta { display:none; }
+    .hero-stats { gap:20px; }
+    .footer-top { grid-template-columns:1fr; }
+    .price-card.featured { transform:none; }
+    .cta-form { flex-direction:column; }
+    .cta-form input { min-width:unset; }
+  }
+
+  /* Scroll animation */
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">JR</div>
+    <div class="logo-text">Junior <span>IT</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#courses">Kurslar</a></li>
+    <li><a href="#why">Nima uchun biz?</a></li>
+    <li><a href="#reviews">Sharhlар</a></li>
+    <li><a href="#pricing">Narxlar</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Bepul sinov darsi →</button>
+  <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      O'zbekistonda №1 bolalar IT akademiyasi
+    </div>
+    <h1>Farzandingiz<br>kelajakni <em>kod</em> bilan<br>yaratsin</h1>
+    <p>8 yoshdan 17 yoshgacha bo'lgan bolalar uchun dasturlash, dizayn va ingliz tili kurslari. Xalqaro metodika asosida, tajribali mentorlar bilan.</p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-primary">Bepul sinov darsi → </a>
+      <a href="#courses" class="btn-secondary">Kurslarni ko'rish</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">1000+</div><div class="lbl">O'quvchilar</div></div>
+      <div class="hero-stat"><div class="num">8–17</div><div class="lbl">Yosh oralig'i</div></div>
+      <div class="hero-stat"><div class="num">3</div><div class="lbl">Yo'nalish</div></div>
+      <div class="hero-stat"><div class="num">100%</div><div class="lbl">Online ta'lim</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="reveal">
+    <div class="section-label">🎓 Kurslar</div>
+    <h2 class="section-title">Farzandingiz uchun<br>to'g'ri yo'nalish</h2>
+    <p class="section-sub">Har bir kurs metodist tomonidan ishlab chiqilgan. Bolalar darslarni tushunmay yoki zerikib qolmaydi.</p>
+  </div>
+  <div class="courses-grid reveal">
+    <div class="course-card" style="--accent:#fe5b1a">
+      <div class="course-icon" style="--icon-bg:rgba(254,91,26,0.1)">💻</div>
+      <h3>Dasturlash</h3>
+      <p>Farzandingiz saytlar va o'yinlar yasashni o'rganadi. Mantiqiy fikrlash va muammolarni yechish ko'nikmasi rivojlanadi.</p>
+      <div class="course-meta">
+        <span class="tag orange">8–17 yosh</span>
+        <span class="tag">HTML & CSS</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="course-card" style="--accent:#8b5cf6">
+      <div class="course-icon" style="--icon-bg:rgba(139,92,246,0.1)">🎨</div>
+      <h3>Grafik dizayn</h3>
+      <p>Logotip, banner va vizitka kabi dizaynlar tayyorlash o'rgatiladi. Kreativ fikrlash va kuzatuvchanlik rivojlanadi.</p>
+      <div class="course-meta">
+        <span class="tag" style="background:rgba(139,92,246,0.08);color:#8b5cf6;border-color:rgba(139,92,246,0.2)">10–17 yosh</span>
+        <span class="tag">Canva</span>
+        <span class="tag">Figma</span>
+      </div>
+    </div>
+    <div class="course-card" style="--accent:#06b6d4">
+      <div class="course-icon" style="--icon-bg:rgba(6,182,212,0.1)">🌍</div>
+      <h3>Ingliz tili</h3>
+      <p>Farzandingiz darajasiga qarab modul ochiladi. Talaffuz va grammatikani yaxshi o'zlashtiradi. IT sohasida qo'llaydi.</p>
+      <div class="course-meta">
+        <span class="tag" style="background:rgba(6,182,212,0.08);color:#06b6d4;border-color:rgba(6,182,212,0.2)">8–17 yosh</span>
+        <span class="tag">Beginner</span>
+        <span class="tag">Advanced</span>
+      </div>
+    </div>
+    <div class="course-card" style="--accent:#22c55e">
+      <div class="course-icon" style="--icon-bg:rgba(34,197,94,0.1)">🤖</div>
+      <h3>Sun'iy intellekt</h3>
+      <p>ChatGPT, MidJourney va boshqa AI vositalar bilan ishlashni o'rganishadi. Kelajakning eng zarur ko'nikmasi.</p>
+      <div class="course-meta">
+        <span class="tag" style="background:rgba(34,197,94,0.08);color:#22c55e;border-color:rgba(34,197,94,0.2)">12–17 yosh</span>
+        <span class="tag">AI tools</span>
+        <span class="tag">Yangi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="reveal">
+    <div class="section-label">⚡ Afzalliklar</div>
+    <h2 class="section-title" style="color:#fff">Nega aynan biz?</h2>
+    <p class="section-sub">Bolalar faqat dars qilib zerikib qolmasliklari uchun har hafta qiziqarli tadbirlar uyushtiriladi.</p>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feat-card">
+      <div class="feat-icon">🏆</div>
+      <h4>Tajribali mentorlar</h4>
+      <p>Har bir ustoz o'z sohasining mutaxassisi va bolalar bilan ishlashni chin dildan yoqtiradi.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎯</div>
+      <h4>Amaliy loyihalar</h4>
+      <p>O'quvchi o'zining shaxsiy web-sayti, dasturi yoki dizayn loyihasini yaratadi.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎮</div>
+      <h4>Tangacha tizimi</h4>
+      <p>O'quvchilar aktiv bo'lganliklari uchun tangachalar olishadi va ularni sovg'alarga almashtiradilar.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">👨‍👩‍👧</div>
+      <h4>Qo'shimcha mentor</h4>
+      <p>Asosiy mentordan tashqari qo'shimcha o'qituvchi ham bor. Hech bir o'quvchi e'tiborsiz qolmaydi.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌐</div>
+      <h4>Online format</h4>
+      <p>Respublikalar bo'ylab online ta'lim. Uydan qulay video darslar, uy vazifalari va loyihalar.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📈</div>
+      <h4>Natija kafolati</h4>
+      <p>Kurs yakunida o'quvchi o'z loyihasini ota-onasiga taqdim etadi. O'zgarish ko'rinadi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reveal">
+    <div class="section-label">💬 Sharhlар</div>
+    <h2 class="section-title">Ota-onalar nima deydi?</h2>
+    <p class="section-sub">1000+ o'quvchi oilaviy hayotini o'zgartirdi.</p>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Qizim 4 oydan beri akademiyalaringizda o'qib ancha o'zgardi. Kompyuterni o'rganishini avval dadasi xohlovdi, keyin darslarni ko'rgach o'zi ham rosa qiziqib o'rganpyti."</p>
+      <div class="reviewer">
+        <div class="avatar">SA</div>
+        <div>
+          <div class="reviewer-name">Sarvinoz Azimova</div>
+          <div class="reviewer-meta">Qizining onasi · Toshkent</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"O'g'lim uyda ham vaqtini ancha foydali o'tkazayapti. Ustozlar yordami bilan uyalishlari ham yo'qoldi. Oldin uyalishardi, hozir esa o'z fikrini bemalol aytishadi."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:#8b5cf6">MR</div>
+        <div>
+          <div class="reviewer-name">Muxammad Rahimov</div>
+          <div class="reviewer-meta">O'g'lining otasi · Samarqand</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Haqqatanam zo'r ekan, o'g'lim 2 oyda ijobiy tarafga o'zgardi. Endi 2-oy o'qiyapti lekin natijalar bomba. Boshqalarga ham tavsiya qilyapmiz!"</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:#06b6d4">ZU</div>
+        <div>
+          <div class="reviewer-name">Zulfiya Umarova</div>
+          <div class="reviewer-meta">O'g'lining onasi · Farg'ona</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:#f5f4f0">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label">💰 Narxlar</div>
+    <h2 class="section-title">Qulay narxlar</h2>
+    <p class="section-sub" style="margin:0 auto 48px">Telegram obunachilari uchun 30% chegirma!</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <div class="price-name">Boshlang'ich</div>
+      <div class="price-amount">199 000<span style="font-size:18px;font-weight:400"> so'm</span></div>
+      <div class="price-period">oyiga</div>
+      <ul class="price-features">
+        <li>Haftada 2 dars</li>
+        <li>Video darslar</li>
+        <li>Uy vazifalari</li>
+        <li>Telegram guruh</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Boshlash</button>
+    </div>
+    <div class="price-card featured">
+      <div class="popular-badge">🔥 Mashhur</div>
+      <div class="price-name">Professional</div>
+      <div class="price-amount" style="color:#fff">299 000<span style="font-size:18px;font-weight:400"> so'm</span></div>
+      <div class="price-period">oyiga</div>
+      <ul class="price-features">
+        <li>Haftada 3 dars</li>
+        <li>Video darslar</li>
+        <li>Loyiha ustida ishlash</li>
+        <li>Qo'shimcha mentor</li>
+        <li>Sertifikat</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Tanlash</button>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Premium</div>
+      <div class="price-amount">449 000<span style="font-size:18px;font-weight:400"> so'm</span></div>
+      <div class="price-period">oyiga</div>
+      <ul class="price-features">
+        <li>Cheklanmagan darslar</li>
+        <li>Shaxsiy mentor</li>
+        <li>1:1 sessiyalar</li>
+        <li>Barcha yo'nalishlar</li>
+        <li>Sertifikat + Portfolio</li>
+      </ul>
+      <button class="price-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Boshlash</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="reveal">
+    <h2>Bepul sinov darsiga<br>hoziroq yoziling!</h2>
+    <p>Birinchi dars mutlaqo bepul. Hech qanday majburiyat yo'q.</p>
+    <div class="cta-form">
+      <input type="tel" placeholder="Telefon raqamingiz" id="phoneInput">
+      <button onclick="submitForm()">Yuborish →</button>
+    </div>
+    <p style="font-size:13px;opacity:.7;margin-top:16px" id="formMsg"></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label">❓ FAQ</div>
+    <h2 class="section-title">Ko'p so'raladigan savollar</h2>
+  </div>
+  <div class="faq-list reveal" id="faqList"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">JR</div>
+        <div class="logo-text">Junior <span style="color:var(--orange)">IT</span></div>
+      </div>
+      <p>Bolalarni texnologiyalar dunyosiga qiziqtirish va kelajakdagi IT sohasiga tayyorlash uchun zamonaviy platforma.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Kurslar</h5>
+      <ul>
+        <li><a href="#courses">Dasturlash</a></li>
+        <li><a href="#courses">Grafik dizayn</a></li>
+        <li><a href="#courses">Ingliz tili</a></li>
+        <li><a href="#courses">Sun'iy intellekt</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Platforma</h5>
+      <ul>
+        <li><a href="#why">Nima uchun biz</a></li>
+        <li><a href="#pricing">Narxlar</a></li>
+        <li><a href="#reviews">Sharhlар</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Junior IT Akademiyasi. Barcha huquqlar himoyalangan.</p>
+    <div class="socials">
+      <a class="social-btn" href="#" title="Telegram">✈</a>
+      <a class="social-btn" href="#" title="Instagram">📸</a>
+      <a class="social-btn" href="#" title="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// FAQ data
+const faqs = [
+  { q:"Farzandim dasturlashni bilmasa ham o'qiy oladimi?", a:"Ha, bizning kurslarimiz boshlang'ich va ilg'or o'quvchilar uchun mos. Hech qanday oldingi bilim talab etilmaydi." },
+  { q:"Darslar qanday formatda o'tiladi?", a:"Darslar onlayn formatda videodarslar, uy vazifalari va loyihalar bilan birgalikda o'tadi. Shuningdek, o'qituvchilarning yordami mavjud." },
+  { q:"Sinov darsiga qanday yozilish mumkin?", a:"Sahifadagi formani to'ldirib yuborish kifoya. Biz siz bilan 24 soat ichida bog'lanamiz va bepul sinov darsini belgilaymiz." },
+  { q:"O'quvchi qiynalsa nima bo'ladi?", a:"Bizda asosiy mentordan tashqari qo'shimcha o'qituvchi ham bor. Agar bola qiynalsa, alohida tushuntirish beriladi. Hech bir o'quvchi e'tiborsiz qolmaydi." },
+  { q:"Kurs yakunida nima olinadi?", a:"O'quvchilar kurs yakunida olgan bilimlari asosida o'zlarining eng yirik loyihalarini ishlab chiqishadi va uni ota-onasiga taqdim etadi. Sertifikat va portfolio beriladi." },
+];
+
+const faqList = document.getElementById('faqList');
+faqs.forEach((f,i) => {
+  const item = document.createElement('div');
+  item.className = 'faq-item';
+  item.innerHTML = `
+    <button class="faq-q" onclick="toggleFaq(${i},this)" aria-expanded="false">
+      ${f.q}
+      <span class="arrow">+</span>
+    </button>
+    <div class="faq-a" id="fa${i}"><p>${f.a}</p></div>
+  `;
+  faqList.appendChild(item);
+});
+
+function toggleFaq(i, btn) {
+  const a = document.getElementById('fa'+i);
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded','false'); });
+  document.querySelectorAll('.faq-a').forEach(el => el.style.maxHeight = '0');
+  if (!isOpen) {
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+    a.style.maxHeight = a.scrollHeight + 'px';
+  }
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); } });
+}, { threshold:0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Form
+function submitForm(){
+  const v = document.getElementById('phoneInput').value.trim();
+  const msg = document.getElementById('formMsg');
+  if(!v){ msg.textContent = '⚠️ Iltimos, telefon raqamingizni kiriting.'; return; }
+  msg.textContent = '✅ Rahmat! Biz siz bilan tez orada bog\'lanamiz.';
+  document.getElementById('phoneInput').value = '';
+}
+
+// Hamburger
+function toggleMenu(){
+  const nl = document.querySelector('.nav-links');
+  nl.style.display = nl.style.display === 'flex' ? 'none' : 'flex';
+  nl.style.flexDirection = 'column';
+  nl.style.position = 'absolute';
+  nl.style.top = '68px';
+  nl.style.left = '0';
+  nl.style.right = '0';
+  nl.style.background = '#fafaf8';
+  nl.style.padding = '16px 5%';
+  nl.style.borderBottom = '1px solid #e8e6e0';
+  nl.style.zIndex = '99';
+}
+</script>
+</body>
+</html>
